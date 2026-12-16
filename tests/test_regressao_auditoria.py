@@ -46,7 +46,7 @@ def test_resumir_ano_whitelist_sem_campo_cru():
 
 def test_http_host_publico_fail_closed():
     with pytest.raises(ValueError, match="loopback"):
-        run(transport="streamable-http", host="0.0.0.0", port=8000)
+        run(transport="streamable-http", host="0.0.0.0", port=8000)  # noqa: S104 — host público de propósito: prova o fail-closed
     with pytest.raises(ValueError, match="loopback"):
         run(transport="sse", host="192.168.0.10", port=8000)
 
