@@ -1,0 +1,89 @@
+{
+  "versao": "2026.12.16",
+  "gerado_em": "2026-12-16",
+  "fonte_nome": "Pauta aprovada do lote GitHub 16/12/2026 (análise de mercado de 14/12/2026, aprovada pelo Manoel em 14/12/2026 às 18:00)",
+  "fonte_data": "2026-12-14",
+  "anos": [
+    {
+      "ano": 2026,
+      "valor_centavos": 162100,
+      "status": "vigente",
+      "oficial": true,
+      "decreto_pendente": false,
+      "rotulo": "Salário mínimo vigente em 2026",
+      "observacao": "Valor vigente registrado na pauta aprovada."
+    },
+    {
+      "ano": 2027,
+      "valor_centavos": 174300,
+      "status": "projetado",
+      "oficial": false,
+      "decreto_pendente": true,
+      "rotulo": "Salário mínimo de 2027 projetado pela conta — decreto pendente",
+      "observacao": "R$ 1.743 é a projeção pela conta (INPC de 4,89% + ganho real). O valor oficial de 2027 só existe por decreto no fim de dezembro de 2026; até lá, nunca apresente R$ 1.743 como oficial, decretado ou vigente."
+    }
+  ],
+  "formula": {
+    "ano_base": 2026,
+    "ano_projetado": 2027,
+    "valor_base_centavos": 162100,
+    "inpc_percentual": 4.89,
+    "ganho_real": "componente de ganho real somado ao INPC na conta registrada na pauta aprovada (percentual do ganho real não cravado nesta base)",
+    "valor_projetado_centavos": 174300,
+    "status_resultado": "projetado",
+    "oficial": false,
+    "decreto_pendente": true,
+    "observacao": "A conta fecha em R$ 1.743, mas projeção não é decreto: o valor oficial depende do decreto de fim de dezembro de 2026 e pode diferir por arredondamento ou revisão dos índices."
+  },
+  "efeitos": [
+    {
+      "id": "piso-inss-bpc",
+      "nome": "Piso do INSS e do BPC",
+      "regra": "benefício mínimo igual a 1 salário mínimo",
+      "tipo": "multiplo",
+      "multiplo": 1
+    },
+    {
+      "id": "parcela-minima-seguro-desemprego",
+      "nome": "Parcela mínima do seguro-desemprego",
+      "regra": "parcela mínima igual a 1 salário mínimo",
+      "tipo": "multiplo",
+      "multiplo": 1
+    },
+    {
+      "id": "abono-salarial-referencia",
+      "nome": "Abono salarial (referência de até 1 piso)",
+      "regra": "referência máxima de 1 salário mínimo; o valor individual é proporcional aos meses trabalhados",
+      "tipo": "multiplo",
+      "multiplo": 1
+    },
+    {
+      "id": "das-mei-inss-5",
+      "nome": "DAS-MEI — parcela de INSS de 5%",
+      "regra": "5% do salário mínimo (só a parcela previdenciária; impostos fixos do DAS não estão incluídos)",
+      "tipo": "percentual",
+      "percentual": 5
+    },
+    {
+      "id": "carne-11",
+      "nome": "Carnê / contribuinte individual — 11% sobre o piso",
+      "regra": "11% do salário mínimo",
+      "tipo": "percentual",
+      "percentual": 11
+    },
+    {
+      "id": "carne-20",
+      "nome": "Carnê / contribuinte individual — 20% sobre o piso",
+      "regra": "20% do salário mínimo",
+      "tipo": "percentual",
+      "percentual": 20
+    },
+    {
+      "id": "valor-hora-210",
+      "nome": "Valor-hora com divisor 210",
+      "regra": "salário mínimo dividido por 210",
+      "tipo": "divisor",
+      "divisor": 210
+    }
+  ]
+}

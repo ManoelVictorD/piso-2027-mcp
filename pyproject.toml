@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "piso-2027-mcp"
+version = "1.0.0"
+description = "Servidor MCP do salário mínimo versionado: 2026 R$ 1.621 vigente, 2027 R$ 1.743 projetado pela conta (INPC 4,89% + ganho real) com decreto pendente — fórmula, índices e cadeia de efeitos (INSS/BPC, seguro-desemprego, abono, DAS-MEI 5%, carnê 11%/20%, hora com divisor 210), cada resposta com fonte, data e versão dos dados."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Manoel Victor Duarte", email = "victorduarterabelo@gmail.com" }]
+keywords = ["mcp", "salario-minimo", "piso", "inss", "bpc", "das-mei", "brasil"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+]
+dependencies = [
+  "mcp==2.3.0",
+  "pydantic==2.14.4",
+  "httpx==0.28.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.2.0",
+  "pytest-asyncio==1.5.0",
+  "ruff==0.17.7",
+  "bandit==1.9.4",
+  "pip-audit==2.10.1",
+  "hypothesis==6.170.44",
+  "atheris==3.1.0",
+  "playwright==1.57.0",
+]
+
+[project.scripts]
+piso-2027-mcp = "piso_2027_mcp.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "S"]
+ignore = ["S101", "S110"]
+
+[tool.bandit]
+exclude_dirs = ["tests", "fuzz"]
+skips = ["B101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = false

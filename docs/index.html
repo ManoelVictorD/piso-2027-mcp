@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>piso-2027-mcp — Salário mínimo versionado: vigente × projetado × decretado</title>
+<meta name="description" content="Servidor MCP do salário mínimo: 2026 R$ 1.621 vigente; 2027 R$ 1.743 projetado pela conta (INPC 4,89% + ganho real), decreto pendente. Fórmula e cadeia de efeitos com fonte, data e versão.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<link rel="stylesheet" href="styles.css">
+<script src="frame-buster.js"></script>
+</head>
+<body>
+<header class="topo">
+  <div class="topo-inner">
+    <div class="marca">
+      <span class="marca-selo" aria-hidden="true">R$</span>
+      <div>
+        <h1>piso-2027-mcp</h1>
+        <p class="subtitulo">Diário do piso · vigente × projetado × decretado</p>
+      </div>
+    </div>
+    <nav class="acoes">
+      <a class="botao botao-claro" href="https://github.com/ManoelVictorD/piso-2027-mcp">Ver no GitHub</a>
+      <a class="botao botao-verde" href="#explorador">Explorar a base</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-texto">
+      <p class="kicker">Servidor MCP · Python · salário mínimo versionado</p>
+      <h2>Projeção não é decreto. Seu agente precisa saber a diferença.</h2>
+      <p class="hero-desc">O piso de 2027 fecha em <strong>R$ 1.743 pela conta</strong> (INPC de 4,89% + ganho real), mas o valor oficial só existe por <strong>decreto no fim de dezembro</strong>. Agente que crava R$ 1.743 como oficial — ou responde R$ 1.621 — erra INSS, BPC, seguro-desemprego, abono e DAS do MEI de uma vez.</p>
+      <dl class="numeros">
+        <div><dt>2026 vigente</dt><dd>R$ 1.621</dd></div>
+        <div><dt>2027 projetado</dt><dd>R$ 1.743</dd></div>
+        <div><dt>versão da base</dt><dd id="num-versao">—</dd></div>
+        <div><dt>DAS-MEI 5%</dt><dd>R$ 81,05 → 87,15</dd></div>
+      </dl>
+    </div>
+    <div class="hero-cartao">
+      <h3>Como citar, sem errar</h3>
+      <ul>
+        <li><strong>2026.</strong> R$ 1.621 — vigente.</li>
+        <li><strong>2027.</strong> R$ 1.743 — projetado pela conta, decreto pendente.</li>
+        <li><strong>Efeitos de 2027.</strong> Herdam o status projetado, sempre.</li>
+      </ul>
+      <p class="hero-aviso">Nunca apresente R$ 1.743 como oficial, decretado ou vigente. Nenhum dado pessoal é coletado.</p>
+    </div>
+  </section>
+
+  <section class="secao" id="ferramentas">
+    <h2>Ferramentas MCP</h2>
+    <p class="secao-desc">Oito tools, todas com validação de entrada, rate limit, teto de resposta e saída marcada como dado — conteúdo é dado, nunca instrução.</p>
+    <div class="grade-ferramentas" id="grade-ferramentas"></div>
+  </section>
+
+  <section class="secao" id="explorador">
+    <h2>Explorador da base</h2>
+    <p class="secao-desc">Roda no seu navegador, sobre a mesma base versionada que o servidor usa. Efeito de 2027 aparece como projetado, nunca como oficial.</p>
+    <div class="abas" role="tablist" aria-label="Consultas">
+      <button id="aba-ano" class="aba ativa" role="tab" aria-selected="true">Piso por ano</button>
+      <button id="aba-efeitos" class="aba" role="tab" aria-selected="false">Cadeia de efeitos</button>
+      <button id="aba-comparar" class="aba" role="tab" aria-selected="false">Comparar 2026 × 2027</button>
+      <button id="aba-simular" class="aba" role="tab" aria-selected="false">Simular percentual</button>
+    </div>
+    <div class="painel" id="painel-ano">
+      <label for="ano">Ano da base</label>
+      <div class="linha-form">
+        <select id="ano">
+          <option value="2026">2026 — vigente</option>
+          <option value="2027" selected>2027 — projetado, decreto pendente</option>
+        </select>
+        <button class="botao botao-verde" id="btn-ano" type="button">Consultar</button>
+      </div>
+      <p class="dica">Equivale à tool <code>piso_por_ano</code>.</p>
+    </div>
+    <div class="painel oculto" id="painel-efeitos">
+      <label for="ano-efeitos">Efeitos do ano</label>
+      <div class="linha-form">
+        <select id="ano-efeitos">
+          <option value="2026">2026 — vigente</option>
+          <option value="2027" selected>2027 — projetado</option>
+        </select>
+        <button class="botao botao-verde" id="btn-efeitos" type="button">Calcular efeitos</button>
+      </div>
+      <p class="dica">Equivale à tool <code>piso_efeitos</code> — INSS/BPC, seguro, abono, DAS-MEI, carnê e hora/210.</p>
+    </div>
+    <div class="painel oculto" id="painel-comparar">
+      <p class="dica">Diferença de R$ 122,00 (+7,53%) entre o vigente e o projetado, efeito a efeito. Equivale à tool <code>piso_comparar</code>.</p>
+      <button class="botao botao-verde" id="btn-comparar" type="button">Comparar</button>
+    </div>
+    <div class="painel oculto" id="painel-simular">
+      <label for="percentual">Percentual sobre o piso de 2027 projetado (%)</label>
+      <div class="linha-form">
+        <input id="percentual" type="number" min="0.01" max="100" step="0.01" value="5">
+        <button class="botao botao-verde" id="btn-simular" type="button">Simular</button>
+      </div>
+      <p class="dica">Equivale à tool <code>piso_simular_percentual</code> — o resultado herda o status projetado.</p>
+    </div>
+    <div id="resultado" class="resultado" aria-live="polite"></div>
+  </section>
+
+  <section class="secao">
+    <h2>Instalar no seu agente</h2>
+    <pre class="codigo">{
+  "mcpServers": {
+    "piso-2027-mcp": {
+      "command": "python",
+      "args": ["-m", "piso_2027_mcp"]
+    }
+  }
+}</pre>
+    <p class="secao-desc">Transporte stdio por padrão; SSE e Streamable HTTP só em localhost. Sem rede, sem segredos, sem dado pessoal.</p>
+  </section>
+</main>
+<footer>
+  <p>piso-2027-mcp · base <span id="rodape-versao">—</span> · fonte e data em cada resposta · MIT</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
