@@ -59,9 +59,9 @@ jobs:
         run: bandit -r src -ll
       - name: Testes (inclui E2E MCP real)
         run: |
-          pipx install coverage==7.18.0
-          coverage run -m pytest -q
-          coverage report
+          python -m pip install coverage==7.18.0
+          python -m coverage run -m pytest -q
+          python -m coverage report
       - name: Verificar dados
         run: |
           python scripts/check_data.py
@@ -306,6 +306,6 @@ jobs:
           node-version: 24.24.0
       - name: axe-core real + prova de escape
         run: |
-          npm install --prefix tools-axe axe-core@4.14.1 jsdom@27.4.0
+          npm ci --prefix tools-axe
           node scripts/axe-check.mjs
 
