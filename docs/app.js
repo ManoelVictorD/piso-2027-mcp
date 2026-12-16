@@ -59,7 +59,7 @@ function fonte() {
 function consultarAno() {
   const r = registro(Number(document.getElementById("ano").value));
   mostrar(
-    `<div class="cartao"><h3>${r.ano} — ${brl(r.valor_centavos)} ${selo(r)}</h3>` +
+    `<div class="cartao"><h3>${esc(r.ano)} — ${brl(r.valor_centavos)} ${selo(r)}</h3>` +
       `<p>${esc(r.rotulo)}. ${esc(r.observacao)}</p>${fonte()}</div>`
   );
 }

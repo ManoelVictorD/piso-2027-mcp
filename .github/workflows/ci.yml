@@ -58,7 +58,10 @@ jobs:
       - name: Bandit (SAST Python)
         run: bandit -r src -ll
       - name: Testes (inclui E2E MCP real)
-        run: pytest -q
+        run: |
+          pipx install coverage==7.18.0
+          coverage run -m pytest -q
+          coverage report
       - name: Verificar dados
         run: |
           python scripts/check_data.py
@@ -287,3 +290,22 @@ jobs:
           persist-credentials: false
       - name: Verificar lockfile
         uses: github/gh-actions-lock@5fa07d19c267d19e29f4341f10fdf7f516375038 # verify/v0.5.1
+
+  axe-elevacao:
+    name: axe + escape XSS (elevação)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.24.0
+      - name: axe-core real + prova de escape
+        run: |
+          npm install --prefix tools-axe axe-core@4.14.1 jsdom@27.4.0
+          node scripts/axe-check.mjs
+

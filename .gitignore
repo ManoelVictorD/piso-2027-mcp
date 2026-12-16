@@ -22,3 +22,6 @@ Thumbs.db
 
 .hypothesis/
 .ruff_cache/
+tools-axe/
+mutants/
+.coverage

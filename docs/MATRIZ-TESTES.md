@@ -46,3 +46,16 @@ Regra: camada só é declarada com evidência localizável (arquivo de teste, jo
 | Conformidade LGPD | ✅ | nenhuma tool coleta dado pessoal; campo pessoal rejeitado (M1) |
 | Firmware/HIL | N/A | nenhuma superfície de hardware/firmware |
 | Console silencioso (A39) | ✅ | `scripts/check_console.py` no CI |
+
+
+## Elevação onda 1 — 16/12/2026
+
+- Coverage: coverage.py 7.18.0 no CI (`coverage run -m pytest -q && coverage report`),
+  medido 80% em src/piso_2027_mcp, threshold ratchet 77% em
+  pyproject `[tool.coverage.report] fail_under` (margem de ambiente; meta ≥90 em subida).
+- Frescor: `gerado_em` em data/snapshot.json com validade de 60 dias
+  conferida em tests/test_elevacao.py — CI falha quando vence.
+- innerHTML: ocorrências confirmadas com `esc()` em todo dado interpolado;
+  prova executável de payload no job axe; guarda estática na suíte.
+- Restante honesto: screenshot visual de navegador, pentest, dispositivo,
+  responsivo, i18n e demais GAPs da tabela seguem abertos com dono/prazo.

@@ -59,3 +59,15 @@ skips = ["B101"]
 [tool.mypy]
 python_version = "3.12"
 strict = false
+
+[tool.coverage.run]
+source = ["src/piso_2027_mcp"]
+
+[tool.coverage.report]
+fail_under = 77
+show_missing = true
+
+[tool.mutmut]
+source_paths = ["src/piso_2027_mcp/tools.py"]
+pytest_add_cli_args_test_selection = ["tests/test_tools.py"]
+
