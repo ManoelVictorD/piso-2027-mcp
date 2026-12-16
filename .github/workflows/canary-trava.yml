@@ -26,7 +26,7 @@ jobs:
       - name: Conferir canário no README e no THREAT-MODEL (sem acessar a URL)
         run: |
           for arquivo in README.md THREAT-MODEL.md; do
-            if ! grep -qE 'https://canarytokens\.com/[A-Za-z0-9/._-]+' "$arquivo"; then
+            if ! grep -qE 'https://[a-z0-9]+\.canarytokens\.com/' "$arquivo"; then
               echo "ERRO A49: URL https do canário ausente em $arquivo"
               exit 1
             fi
