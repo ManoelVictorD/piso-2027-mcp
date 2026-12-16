@@ -71,3 +71,11 @@ td.valor{font-weight:700;white-space:nowrap}
 .fonte{color:var(--suave);font-size:.85rem;font-style:italic}
 .codigo{background:var(--tinta);color:#e8f2ec;padding:18px;overflow-x:auto;border-radius:3px}
 footer{border-top:4px double var(--musgo);text-align:center;padding:18px;color:var(--suave)}
+
+/* Personalidade onda 2 (16/12/2026): contracheque — quebra o esqueleto gêmeo dos MCPs. */
+
+body{background:#eef6ee} h1,h2{letter-spacing:-.02em}
+.numeros>*{background-image:repeating-linear-gradient(180deg,transparent 0 23px,rgba(20,101,52,.12) 23px 24px);border-radius:8px}
+.hero-cartao{border-radius:8px;box-shadow:inset 0 0 0 2px rgba(20,101,52,.35)}
+.cartao-ferramenta{border-radius:8px;border-left:6px solid #146534}
+.botao{border-radius:8px} .marca-selo{border-radius:8px}
