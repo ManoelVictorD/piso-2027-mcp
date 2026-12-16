@@ -67,3 +67,7 @@ Configuração típica de cliente MCP:
 - O percentual do ganho real não é cravado nesta base (a pauta registra a conta fechando em R$ 1.743 com INPC de 4,89% + ganho real); o DAS-MEI aqui é só a parcela de INSS de 5%, sem os impostos fixos; o abono é a referência de até 1 piso (valor individual é proporcional aos meses trabalhados).
 
 MIT © Manoel Victor Duarte
+
+## Canário A49
+
+Canary token (web bug) A49 plantado em 16/12/2026 — tripwire de detecção: https://canarytokens.com/traffic/stuff/tags/6oxzm7bk2p8wp14y81m6uje22/submit.aspx (URL nunca acessada pela manutenção; o workflow `canary-trava.yml` confere a presença nos dois arquivos e falha se ela sumir em silêncio).

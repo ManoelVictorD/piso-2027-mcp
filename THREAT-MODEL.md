@@ -38,3 +38,7 @@ Servidor MCP local, somente leitura, sem rede, sem segredos, sem persistência e
 | Decreto de 2027 sai e a base fica velha | `piso_vigente` alerta em data de 2027; atualização versionada com a fonte do decreto (`scripts/update_snapshot.py`) |
 | Canário A49 plantado em 16/12/2026 | URL https://wu00weu2uxbjbz2wsmq6hqb1e.canarytokens.com/ no README e aqui; trava `canary-trava` confere sem acessar |
 | Modelo consumidor ignora o status e crava a projeção | `como_citar` + aviso em toda resposta reduzem, não eliminam — limite honesto documentado no README |
+
+## Canário A49
+
+Canary token (web bug) A49 plantado em 16/12/2026 — tripwire de detecção: https://canarytokens.com/traffic/stuff/tags/6oxzm7bk2p8wp14y81m6uje22/submit.aspx (URL nunca acessada pela manutenção; o workflow `canary-trava.yml` confere a presença nos dois arquivos e falha se ela sumir em silêncio).
