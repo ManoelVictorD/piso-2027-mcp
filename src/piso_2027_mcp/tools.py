@@ -65,9 +65,7 @@ def _sanitizar(obj):
 def _ok(tool: str, payload: dict) -> str:
     store = get_store()
     texto = json.dumps(
-        _sanitizar(
-            {"tool": tool, "versao_base": store.dados["versao"], **_fonte(), "aviso": AVISO, **payload}
-        ),
+        _sanitizar({"tool": tool, "versao_base": store.dados["versao"], **_fonte(), "aviso": AVISO, **payload}),
         ensure_ascii=False,
         indent=2,
     )

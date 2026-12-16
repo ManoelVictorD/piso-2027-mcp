@@ -21,14 +21,24 @@ STATUS_VALIDOS = {"vigente", "projetado", "decretado"}
 CAMPOS_TOPO = {"versao", "gerado_em", "fonte_nome", "fonte_data", "anos", "formula", "efeitos"}
 CAMPOS_ANO = {"ano", "valor_centavos", "status", "oficial", "decreto_pendente", "rotulo", "observacao"}
 CAMPOS_FORMULA = {
-    "ano_base", "ano_projetado", "valor_base_centavos", "inpc_percentual", "ganho_real",
-    "valor_projetado_centavos", "status_resultado", "oficial", "decreto_pendente", "observacao",
+    "ano_base",
+    "ano_projetado",
+    "valor_base_centavos",
+    "inpc_percentual",
+    "ganho_real",
+    "valor_projetado_centavos",
+    "status_resultado",
+    "oficial",
+    "decreto_pendente",
+    "observacao",
 }
 CAMPOS_EFEITO = {"id", "nome", "regra", "tipo", "multiplo", "percentual", "divisor"}
 
 
 def _texto_instrucao(valor: object) -> bool:
     return isinstance(valor, str) and sanitize_text(valor) != valor
+
+
 MAX_RESPOSTA = 65536
 _DATA = Path(__file__).resolve().parents[2] / "data" / "snapshot.json"
 
