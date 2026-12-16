@@ -79,7 +79,7 @@ function consultarEfeitos() {
 function comparar() {
   const base = Object.fromEntries(efeitos(2026).map((e) => [e.id, e]));
   const linhas = efeitos(2027)
-    .map((e) => `<tr><td>${e.nome}</td><td class="valor">${brl(base[e.id].valor_centavos)}</td><td class="valor">${brl(e.valor_centavos)}</td><td class="valor">+${brl(e.valor_centavos - base[e.id].valor_centavos)}</td></tr>`)
+    .map((e) => `<tr><td>${esc(e.nome)}</td><td class="valor">${brl(base[e.id].valor_centavos)}</td><td class="valor">${brl(e.valor_centavos)}</td><td class="valor">+${brl(e.valor_centavos - base[e.id].valor_centavos)}</td></tr>`)
     .join("");
   mostrar(
     `<div class="cartao"><h3>2026 vigente × 2027 projetado (+R$ 122,00 · +7,53%)</h3>` +
