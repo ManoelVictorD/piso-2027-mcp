@@ -59,7 +59,7 @@ Configuração típica de cliente MCP:
 - CI bloqueante: testes (inclui E2E MCP real stdio + Streamable HTTP), ruff, Bandit, Gitleaks, TruffleHog, pip-audit, CodeQL, Semgrep, Trivy, SBOM, Zizmor, console silencioso da demo, ZAP, Scorecard, Socket, fuzz agendado e trava do canário A49.
 - Matriz de testes por camada: [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md). Arquitetura: [docs/architecture.md](docs/architecture.md). Modelo de ameaças: [THREAT-MODEL.md](THREAT-MODEL.md). Resposta a incidente: [INCIDENT-RESPONSE.md](INCIDENT-RESPONSE.md).
 
-- **Canary token (A49):** PENDENTE (ressalva registrada em 16/12/2026 — 1 tentativa de geração no canarytokens.org sem retorno confirmado nesta passada; nenhuma URL falsa foi plantada e nenhuma URL de canário foi acessada). Plantar o token (tipo web bug, alerta para o e-mail de monitoramento do mantenedor) e trocar esta ressalva pela URL https no README e no THREAT-MODEL na primeira geração bem-sucedida; a trava de CI `canary-trava.yml` confere a presença sem acessar a URL.
+- **Canary token (A49) plantado em 16/12/2026:** https://wu00weu2uxbjbz2wsmq6hqb1e.canarytokens.com/ — tripwire de detecção (web bug, memo conforme o repositório); se alguém acessar, o alerta chega ao e-mail do mantenedor. Nunca acessada por nós; a trava `canary-trava` confere a presença aqui e no THREAT-MODEL sem acessar a URL.
 
 ## Limites honestos
 

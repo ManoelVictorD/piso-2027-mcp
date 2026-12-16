@@ -18,7 +18,7 @@ Servidor MCP local, somente leitura, sem rede, sem segredos, sem persistência e
 | Demo Pages com XSS/clickjacking | CSP restritiva, frame-buster, sem entrada refletida sem escape, ZAP baseline, console silencioso (A39) | `docs/`; workflows `zap.yml` |
 | Sondagem silenciosa do repo | Canary token A49 (abaixo) | trava `canary-trava.yml` |
 
-- **Canary token (A49):** PENDENTE (ressalva registrada em 16/12/2026 — 1 tentativa de geração no canarytokens.org sem retorno confirmado nesta passada; nenhuma URL falsa foi plantada e nenhuma URL de canário foi acessada). Plantar token web bug + trocar a ressalva pela URL https aqui e no README na primeira geração bem-sucedida. Tipo URL, nunca credencial.
+- **Canary token (A49) plantado em 16/12/2026:** https://wu00weu2uxbjbz2wsmq6hqb1e.canarytokens.com/ — tripwire de detecção (web bug, memo conforme o repositório); se alguém acessar, o alerta chega ao e-mail do mantenedor. Nunca acessada por nós; a trava `canary-trava` confere a presença aqui e no README sem acessar a URL.
 
 ## A57–A64 — cobertura por catálogo (baseline v2.24)
 
@@ -36,5 +36,5 @@ Servidor MCP local, somente leitura, sem rede, sem segredos, sem persistência e
 | Risco | Tratamento |
 |---|---|
 | Decreto de 2027 sai e a base fica velha | `piso_vigente` alerta em data de 2027; atualização versionada com a fonte do decreto (`scripts/update_snapshot.py`) |
-| Canário A49 não plantado | Ressalva registrada acima; plantar na primeira geração bem-sucedida e trocar nos dois arquivos |
+| Canário A49 plantado em 16/12/2026 | URL https://wu00weu2uxbjbz2wsmq6hqb1e.canarytokens.com/ no README e aqui; trava `canary-trava` confere sem acessar |
 | Modelo consumidor ignora o status e crava a projeção | `como_citar` + aviso em toda resposta reduzem, não eliminam — limite honesto documentado no README |
