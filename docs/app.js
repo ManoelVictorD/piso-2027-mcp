@@ -15,6 +15,14 @@ const FERRAMENTAS = [
 
 let BASE = null;
 
+/* Snapshot é dado, nunca HTML: tudo que vem dele é escapado antes de
+   entrar em innerHTML (XSS stored se a base um dia vier de fora). */
+function esc(valor) {
+  return String(valor ?? "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  })[c]);
+}
+
 function brl(centavos) {
   return (centavos / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
@@ -45,14 +53,14 @@ function mostrar(html) {
 }
 
 function fonte() {
-  return `<p class="fonte">Fonte: ${BASE.fonte_nome} · ${BASE.fonte_data} · base ${BASE.versao}</p>`;
+  return `<p class="fonte">Fonte: ${esc(BASE.fonte_nome)} · ${esc(BASE.fonte_data)} · base ${esc(BASE.versao)}</p>`;
 }
 
 function consultarAno() {
   const r = registro(Number(document.getElementById("ano").value));
   mostrar(
     `<div class="cartao"><h3>${r.ano} — ${brl(r.valor_centavos)} ${selo(r)}</h3>` +
-      `<p>${r.rotulo}. ${r.observacao}</p>${fonte()}</div>`
+      `<p>${esc(r.rotulo)}. ${esc(r.observacao)}</p>${fonte()}</div>`
   );
 }
 
@@ -60,7 +68,7 @@ function consultarEfeitos() {
   const ano = Number(document.getElementById("ano-efeitos").value);
   const r = registro(ano);
   const linhas = efeitos(ano)
-    .map((e) => `<tr><td>${e.nome}</td><td>${e.regra}</td><td class="valor">${brl(e.valor_centavos)}</td><td>${e.status}</td></tr>`)
+    .map((e) => `<tr><td>${esc(e.nome)}</td><td>${esc(e.regra)}</td><td class="valor">${brl(e.valor_centavos)}</td><td>${esc(e.status)}</td></tr>`)
     .join("");
   mostrar(
     `<div class="cartao"><h3>Efeitos de ${ano} sobre ${brl(r.valor_centavos)} ${selo(r)}</h3>` +
@@ -103,7 +111,7 @@ function ativarAba(nome) {
 
 async function iniciar() {
   document.getElementById("grade-ferramentas").innerHTML = FERRAMENTAS.map(
-    ([nome, desc]) => `<article class="ferramenta"><code>${nome}</code><p>${desc}</p></article>`
+    ([nome, desc]) => `<article class="ferramenta"><code>${esc(nome)}</code><p>${esc(desc)}</p></article>`
   ).join("");
   const resposta = await fetch("data/snapshot.json");
   BASE = await resposta.json();

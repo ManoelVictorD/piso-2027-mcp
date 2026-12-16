@@ -109,7 +109,20 @@ def piso_base_info() -> str:
     return t.piso_base_info()
 
 
+HOSTS_LOOPBACK = ("127.0.0.1", "localhost", "::1")
+
+
 def run(transport: str = "stdio", host: str = "127.0.0.1", port: int = 8000) -> None:
+    # Fail-closed anti-rebinding/exposição: HTTP/SSE só em loopback, também
+    # para quem importa a lib (não só no CLI). Sem autenticação própria nem
+    # checagem Origin/Host evidenciável no SDK, expor na rede exige proxy
+    # autenticado na frente — nunca bind público direto (ver
+    # docs/architecture.md).
+    if transport != "stdio" and host not in HOSTS_LOOPBACK:
+        raise ValueError(
+            "transporte HTTP/SSE só escuta em loopback (127.0.0.1/localhost/::1); "
+            "exposição na rede exige proxy com autenticação"
+        )
     if transport == "stdio":
         mcp.run(transport="stdio")
     elif transport == "sse":

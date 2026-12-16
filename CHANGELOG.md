@@ -1,5 +1,9 @@
 # Changelog — piso-2027-mcp
 
+## Não lançado
+
+- Correções da auditoria quíntupla de 16/12/2026: sanitização M4 também no caminho principal (`_ok` recursivo), snapshot com esquema fechado e rejeição de texto-instrução, demo escapando todo campo do snapshot, HTTP fail-closed em loopback também em `server.run()`, trava de canário estrita (ressalva não passa), `docs/architecture.md`, matriz de 40 camadas e 89 testes.
+
 ## 1.0.0 — 2026-12-16
 
 - Nascimento no lote GitHub 16/12/2026 (ideia aprovada pelo Manoel em 14/12/2026 às 18:00, painel row 3802).

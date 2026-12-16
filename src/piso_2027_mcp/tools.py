@@ -49,14 +49,29 @@ def _erro(tool: str, mensagem: str) -> str:
     return wrap_dados(json.dumps(payload, ensure_ascii=False, indent=2))
 
 
+def _sanitizar(obj):
+    """M4 em todo o caminho principal: toda string da resposta passa por
+    sanitize_text antes de serializar (snapshot adulterado não injeta
+    instrução com selo de dado)."""
+    if isinstance(obj, str):
+        return sanitize_text(obj)
+    if isinstance(obj, dict):
+        return {k: _sanitizar(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_sanitizar(v) for v in obj]
+    return obj
+
+
 def _ok(tool: str, payload: dict) -> str:
     store = get_store()
     texto = json.dumps(
-        {"tool": tool, "versao_base": store.dados["versao"], **_fonte(), "aviso": AVISO, **payload},
+        _sanitizar(
+            {"tool": tool, "versao_base": store.dados["versao"], **_fonte(), "aviso": AVISO, **payload}
+        ),
         ensure_ascii=False,
         indent=2,
     )
-    return wrap_dados(cortar_resposta(texto))
+    return wrap_dados(cortar_resposta(sanitize_text(texto)))
 
 
 def _gate(tool: str) -> str | None:

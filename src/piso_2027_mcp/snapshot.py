@@ -13,7 +13,22 @@ from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
+from .sanitize import sanitize_text
+
 STATUS_VALIDOS = {"vigente", "projetado", "decretado"}
+# Esquema fechado: campo extra em qualquer nível reprova a base (snapshot
+# adulterado não carrega instrução escondida para a resposta ao modelo).
+CAMPOS_TOPO = {"versao", "gerado_em", "fonte_nome", "fonte_data", "anos", "formula", "efeitos"}
+CAMPOS_ANO = {"ano", "valor_centavos", "status", "oficial", "decreto_pendente", "rotulo", "observacao"}
+CAMPOS_FORMULA = {
+    "ano_base", "ano_projetado", "valor_base_centavos", "inpc_percentual", "ganho_real",
+    "valor_projetado_centavos", "status_resultado", "oficial", "decreto_pendente", "observacao",
+}
+CAMPOS_EFEITO = {"id", "nome", "regra", "tipo", "multiplo", "percentual", "divisor"}
+
+
+def _texto_instrucao(valor: object) -> bool:
+    return isinstance(valor, str) and sanitize_text(valor) != valor
 MAX_RESPOSTA = 65536
 _DATA = Path(__file__).resolve().parents[2] / "data" / "snapshot.json"
 
@@ -30,6 +45,14 @@ def _centavos(valor: Decimal) -> int:
 
 def validar_snapshot(dados: dict) -> list[str]:
     problemas: list[str] = []
+    if not isinstance(dados, dict):
+        return ["snapshot não é objeto"]
+    extras = set(dados) - CAMPOS_TOPO
+    if extras:
+        problemas.append(f"campo extra no snapshot: {sorted(extras)}")
+    for chave in ("versao", "gerado_em", "fonte_nome", "fonte_data"):
+        if _texto_instrucao(dados.get(chave)):
+            problemas.append(f"texto-instrução proibido em {chave}")
     if not dados.get("versao"):
         problemas.append("versao ausente")
     if not dados.get("fonte_nome") or not dados.get("fonte_data"):
@@ -37,6 +60,13 @@ def validar_snapshot(dados: dict) -> list[str]:
     anos = dados.get("anos") or []
     vistos: set[int] = set()
     for registro in anos:
+        if not isinstance(registro, dict) or set(registro) - CAMPOS_ANO:
+            extras_ano = sorted(set(registro) - CAMPOS_ANO) if isinstance(registro, dict) else registro
+            problemas.append(f"campo extra em registro de ano: {extras_ano!r}")
+            continue
+        for chave in ("rotulo", "observacao"):
+            if _texto_instrucao(registro.get(chave)):
+                problemas.append(f"texto-instrução proibido em anos.{chave}")
         ano = registro.get("ano")
         if ano in vistos:
             problemas.append(f"ano duplicado: {ano}")
@@ -59,6 +89,10 @@ def validar_snapshot(dados: dict) -> list[str]:
     if r2027.get("valor_centavos") != 174300 or r2027.get("status") != "projetado" or r2027.get("oficial") is not False:
         problemas.append("INVARIANTE: 2027 deve ser R$ 1.743 PROJETADO, nunca oficial/decretado/vigente")
     formula = dados.get("formula") or {}
+    if set(formula) - CAMPOS_FORMULA:
+        problemas.append(f"campo extra na fórmula: {sorted(set(formula) - CAMPOS_FORMULA)}")
+    if _texto_instrucao(formula.get("observacao")) or _texto_instrucao(formula.get("ganho_real")):
+        problemas.append("texto-instrução proibido na fórmula")
     if formula.get("inpc_percentual") != 4.89:
         problemas.append("fórmula: INPC deve ser 4,89%")
     if formula.get("status_resultado") != "projetado" or formula.get("oficial") is not False:
@@ -67,6 +101,11 @@ def validar_snapshot(dados: dict) -> list[str]:
     if len(ids) != len(set(ids)) or not ids:
         problemas.append("efeitos ausentes ou com id duplicado")
     for efeito in dados.get("efeitos") or []:
+        if not isinstance(efeito, dict) or set(efeito) - CAMPOS_EFEITO:
+            problemas.append(f"campo extra em efeito: {efeito.get('id') if isinstance(efeito, dict) else efeito!r}")
+            continue
+        if _texto_instrucao(efeito.get("nome")) or _texto_instrucao(efeito.get("regra")):
+            problemas.append(f"texto-instrução proibido no efeito {efeito.get('id')}")
         if efeito.get("tipo") not in {"multiplo", "percentual", "divisor"}:
             problemas.append(f"efeito {efeito.get('id')}: tipo inválido")
     return problemas
@@ -116,8 +155,9 @@ class SnapshotStore:
 
 
 def resumir_ano(registro: dict) -> dict:
+    # Whitelist explícita: nunca espalhar o registro cru do snapshot.
     return {
-        **registro,
+        **{k: registro[k] for k in sorted(CAMPOS_ANO) if k in registro},
         "valor": formatar_brl(registro["valor_centavos"]),
         "como_citar": (
             f"{formatar_brl(registro['valor_centavos'])} "

@@ -1,24 +1,48 @@
-# Matriz de testes por camada — piso-2027-mcp (A65)
+# Matriz de testes — piso-2027-mcp (A65)
 
-Regra: camada só é declarada com evidência localizável (arquivo de teste, job de CI ou leitura ao vivo); o resto é GAP nomeado ou N/A por superfície inexistente — nunca por improbabilidade.
+89 testes automatizados expandidos dos `parametrize` (tools 30 + validação 40 + adversário 11 + E2E MCP 2 + regressão da auditoria 6).
 
-| Camada | Cobertura | Evidência |
+Regra: camada só é declarada com evidência localizável (arquivo de teste, job de CI ou leitura ao vivo); o resto é **GAP** nomeado ou **N/A** por superfície inexistente — nunca por improbabilidade, custo ou conveniência. Enumeração completa das 40 camadas da matriz vigente.
+
+| Camada | Estado | Evidência / justificativa |
 |---|---|---|
-| Unidade (domínio) | Efeitos exatos 2026/2027, comparação, simulação, formatação BRL, vigente na data | `tests/test_tools.py` |
-| Invariante de domínio | 2027 projetado nunca oficial; base adulterada rejeitada; fórmula projetada | `tests/test_tools.py`, `tests/test_adversarial.py` |
-| Validação de entrada (M1) | Ano/tipo/campo extra/dado pessoal, percentual (NaN/inf/casas), data, anos iguais | `tests/test_validation.py` |
-| Adversário (A21/M4) | Prompt injection neutralizada, marcador de dado, rajada/rate limit, teto de resposta | `tests/test_adversarial.py` |
-| Integração MCP | Handshake real com cliente oficial do SDK, lista de tools, chamadas e erro de validação | `tests/test_e2e_mcp.py` (stdio) |
-| E2E transporte HTTP | Streamable HTTP em localhost, comparação ponta a ponta | `tests/test_e2e_mcp.py` |
-| Propriedade/fuzz | Validação e sanitização sob entrada aleatória; invariante sob fuzz | `fuzz/fuzz_validate.py` + workflow `fuzz.yml` |
-| Dados | Esquema, fonte, invariante, meta coerente, demo sincronizada | `scripts/check_data.py`, `scripts/sync_demo_data.py --check` no CI |
-| Interface/demo | Console do navegador totalmente silencioso (A39), interação nas abas | `scripts/check_console.py` no CI |
-| Segurança estática | Ruff, Bandit, CodeQL security-extended, Semgrep | workflow `ci.yml` |
-| Segredos | Gitleaks histórico completo + TruffleHog com verificação, pre-commit | `ci.yml`, `secret-scan.yml`, `.pre-commit-config.yaml` |
-| Dependências/supply chain | pip-audit, Trivy, Socket, SBOM, Dependabot com cooldown, Actions por SHA + lock | `ci.yml`, `socket.yml`, `actions.lock` |
-| DAST | ZAP baseline na demo publicada | `zap.yml` |
-| Postura do repo | Scorecard, canary-trava A49, uptime da demo | `scorecard.yml`, `canary-trava.yml`, `uptime.yml` |
-| Acessibilidade | HTML semântico, `aria-live` no resultado, contraste da identidade | inspeção da demo; GAP nomeado: sem auditoria automatizada de acessibilidade nesta versão |
-| Performance/carga | Rate limit testado; servidor local somente-leitura | GAP nomeado: sem teste de carga dedicado (superfície local, sem SLO público) |
-| Mobile/desktop/IoT/firmware/HIL | — | N/A: superfícies inexistentes neste projeto |
-| Banco/auth/pagamento | — | N/A: sem persistência, sem autenticação, sem pagamento por desenho |
+| Unidade | ✅ | 89 testes expandidos: tools 30, validação 40, adversário 11, E2E 2, regressão auditoria 6 |
+| Componente | GAP nomeado | tools testadas via lógica pura; sem componente isolado da demo — dono: mantenedor |
+| Integração | ✅ | handshake MCP real com cliente do SDK (`tests/test_e2e_mcp.py`) |
+| Contrato/API | ✅ | schema Pydantic `extra=forbid` por tool + lista de tools no E2E |
+| Sistema | ✅ | Streamable HTTP em localhost ponta a ponta no E2E |
+| E2E/UI | ✅ | demo com console-check no CI (`scripts/check_console.py`) |
+| Acessibilidade | GAP nomeado | HTML semântico/aria-live; sem auditoria automatizada (axe) — dono: mantenedor |
+| Visual/regressão | GAP nomeado | sem screenshot diff automatizado — dono: mantenedor |
+| Performance | GAP nomeado | rate limit 120/min testado; sem orçamento de latência medido |
+| Carga | GAP nomeado | sem teste de carga dedicado (servidor local somente-leitura, sem SLO público) |
+| Estresse | GAP nomeado | rajada coberta no adversário; sem estresse além do rate limit |
+| Soak | GAP nomeado | sem soak de longa duração do servidor stdio/HTTP |
+| Spike | GAP nomeado | sem teste de pico súbito além da rajada do rate limit |
+| Segurança SAST | ✅ | Ruff, Bandit, CodeQL security-extended, Semgrep no CI |
+| Segurança DAST | ✅ | ZAP baseline na demo publicada (`zap.yml`) |
+| Segurança IAST | N/A | sem aplicação web servida com login; MCP local + demo estática |
+| SCA | ✅ | pip-audit, Trivy, Socket, SBOM, Dependabot com cooldown, Actions por SHA + `actions.lock` |
+| Secret scan | ✅ | Gitleaks histórico + TruffleHog + pre-commit |
+| Fuzz | ✅ | `fuzz/fuzz_validate.py` + workflow `fuzz.yml` (validação/sanitização/invariante) |
+| Pentest | GAP nomeado | sem pentest dedicado; adversário M4/LogLurking testado — dono: mantenedor |
+| Mutação | GAP nomeado | sem mutation testing — dono: mantenedor |
+| Property-based | ✅ | Hypothesis na validação/sanitização (dev pinado) |
+| Snapshot | ✅ | snapshot versionado validado + sincronia demo (`scripts/check_data.py`, `sync_demo_data.py --check`) |
+| Compatibilidade | GAP nomeado | Python 3.12.16 pinado; sem matriz de clientes MCP/navegadores |
+| Dispositivo | GAP nomeado | demo sem teste em dispositivo real |
+| Responsivo | GAP nomeado | sem teste de breakpoint automatizado |
+| Offline/PWA | N/A | sem PWA; servidor local já opera offline |
+| Migração/dados | GAP nomeado | troca de versão da base sem teste de migração automatizado |
+| Backup/restore | N/A | sem persistência própria; base é arquivo versionado no repo |
+| Caos/resiliência | GAP nomeado | sem injeção de falha (snapshot ausente/corrompido reprova na partida — validado) |
+| Observabilidade | ✅ | uptime da demo + Scorecard; respostas com fonte/data/versão |
+| Aceitação/UAT | GAP nomeado | sem UAT formal; invariante projeção≠decreto testada |
+| Regressão | ✅ | suíte completa no CI + `tests/test_regressao_auditoria.py` |
+| Smoke/sanidade | ✅ | uptime da demo + E2E MCP no CI |
+| Exploratório | GAP nomeado | sem sessão charter registrada |
+| i18n | N/A | produto pt-BR por desenho (salário mínimo brasileiro) |
+| Usabilidade | GAP nomeado | sem teste com usuário/modelo real além do E2E |
+| Conformidade LGPD | ✅ | nenhuma tool coleta dado pessoal; campo pessoal rejeitado (M1) |
+| Firmware/HIL | N/A | nenhuma superfície de hardware/firmware |
+| Console silencioso (A39) | ✅ | `scripts/check_console.py` no CI |

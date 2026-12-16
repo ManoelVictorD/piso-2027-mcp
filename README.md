@@ -55,9 +55,9 @@ Configuração típica de cliente MCP:
 
 - **M1** validação Pydantic em cada tool, `extra="forbid"` — campo desconhecido ou dado pessoal (CPF/nome/empresa) é rejeitado; ano só 2026/2027, percentual finito até 100 com 2 casas.
 - **M2** rate limit por tool (120/min). **M3** teto de resposta. **M4** saída marcada como dado e sanitizada contra prompt injection.
-- Sem rede, sem segredos, sem persistência, sem dado de usuário. HTTP/SSE só em localhost.
+- Sem rede, sem segredos, sem persistência, sem dado de usuário. HTTP/SSE só em loopback, com trava fail-closed também em `server.run()` (exposição exige proxy autenticado — ver arquitetura).
 - CI bloqueante: testes (inclui E2E MCP real stdio + Streamable HTTP), ruff, Bandit, Gitleaks, TruffleHog, pip-audit, CodeQL, Semgrep, Trivy, SBOM, Zizmor, console silencioso da demo, ZAP, Scorecard, Socket, fuzz agendado e trava do canário A49.
-- Matriz de testes por camada: [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md). Modelo de ameaças: [THREAT-MODEL.md](THREAT-MODEL.md). Resposta a incidente: [INCIDENT-RESPONSE.md](INCIDENT-RESPONSE.md).
+- Matriz de testes por camada: [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md). Arquitetura: [docs/architecture.md](docs/architecture.md). Modelo de ameaças: [THREAT-MODEL.md](THREAT-MODEL.md). Resposta a incidente: [INCIDENT-RESPONSE.md](INCIDENT-RESPONSE.md).
 
 - **Canary token (A49):** PENDENTE (ressalva registrada em 16/12/2026 — 1 tentativa de geração no canarytokens.org sem retorno confirmado nesta passada; nenhuma URL falsa foi plantada e nenhuma URL de canário foi acessada). Plantar o token (tipo web bug, alerta para o e-mail de monitoramento do mantenedor) e trocar esta ressalva pela URL https no README e no THREAT-MODEL na primeira geração bem-sucedida; a trava de CI `canary-trava.yml` confere a presença sem acessar a URL.
 
