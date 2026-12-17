@@ -2,7 +2,7 @@
    tinta verde-musgo e carimbo âmbar para o que ainda é projeção. */
 :root{
   --papel:#f7f3e8; --papel-2:#fffdf6; --tinta:#1c2a21; --musgo:#0e7c5b;
-  --musgo-escuro:#0a5c44; --ambar:#b45309; --ambar-fundo:#fdf0dc;
+  --musgo-escuro:#0a5c44; --ambar:#92400e; --ambar-fundo:#fdf0dc;
   --linha:#ddd3ba; --suave:#5a6a5f;
 }
 *{box-sizing:border-box}
@@ -62,7 +62,7 @@ main{max-width:1080px;margin:0 auto;padding:28px 20px 40px}
 .cartao h3{margin-top:0}
 .selo{font-family:Verdana,Geneva,sans-serif;font-size:.72rem;font-weight:700;text-transform:uppercase;
   letter-spacing:.06em;padding:3px 8px;border-radius:2px;vertical-align:middle;white-space:nowrap}
-.selo-vigente{background:var(--musgo);color:#fff}
+.selo-vigente{background:var(--musgo-escuro);color:#fff}
 .selo-projetado{background:var(--ambar-fundo);color:var(--ambar);border:1.5px dashed var(--ambar)}
 table{width:100%;border-collapse:collapse;font-size:.95rem}
 th,td{text-align:left;padding:8px;border-bottom:1px solid var(--linha)}
@@ -79,3 +79,10 @@ body{background:#eef6ee} h1,h2{letter-spacing:-.02em}
 .hero-cartao{border-radius:8px;box-shadow:inset 0 0 0 2px rgba(20,101,52,.35)}
 .cartao-ferramenta{border-radius:8px;border-left:6px solid #146534}
 .botao{border-radius:8px} .marca-selo{border-radius:8px}
+
+/* Estado carregando (A95): skeleton inicial sem layout shift, removido
+   pela inicialização; respeita prefers-reduced-motion. */
+.estado-carregando{display:flex;align-items:center;gap:.75rem;padding:1rem;font:inherit}
+.estado-carregando__skeleton{display:inline-block;width:7rem;height:1rem;border-radius:.35rem;background:currentColor;opacity:.18;animation:estado-carregando-pulso 1.2s ease-in-out infinite}
+@keyframes estado-carregando-pulso{50%{opacity:.38}}
+@media (prefers-reduced-motion:reduce){.estado-carregando__skeleton{animation:none}}

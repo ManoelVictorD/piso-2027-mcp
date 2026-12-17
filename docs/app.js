@@ -91,7 +91,7 @@ function simular() {
   const percentual = Number(document.getElementById("percentual").value);
   const r = registro(2027);
   if (!(percentual > 0 && percentual <= 100)) {
-    mostrar('<div class="cartao"><p>Informe um percentual maior que 0 e até 100.</p></div>');
+    mostrar('<div class="cartao" data-estado="vazio"><p>Nenhum resultado: informe um percentual maior que 0 e até 100.</p></div>');
     return;
   }
   const valor = Math.round((r.valor_centavos * percentual) / 100);
@@ -127,4 +127,20 @@ async function iniciar() {
   consultarAno();
 }
 
-iniciar();
+// Estados da UI (A95): carregando sai só após os dados chegarem; erro de
+// carga vira estado de erro com recuperação (tentar de novo), nunca tela
+// presa em "Carregando…" nem console sujo.
+iniciar()
+  .then(() => document.querySelector('[data-estado="carregando"]')?.remove())
+  .catch(() => {
+    const el = document.querySelector('[data-estado="carregando"]');
+    if (!el) return;
+    el.dataset.estado = "erro";
+    el.setAttribute("role", "alert");
+    el.textContent = "Erro ao carregar os dados. ";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = "Tentar de novo";
+    btn.addEventListener("click", () => window.location.reload());
+    el.append(btn);
+  });
