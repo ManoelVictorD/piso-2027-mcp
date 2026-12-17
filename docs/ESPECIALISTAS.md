@@ -59,3 +59,5 @@ Identidade visual própria: diário contábil/contracheque, verde-musgo e carimb
 | aminForou/mcp-gsc | SEO medido via MCP: página docs é indexável, candidato | docs/ publicada |
 
 N/A por superfície inexistente nomeada: shader/3D pesado, Kubernetes (kyverno), RAG/memória de agente, mapa geoespacial, tela embarcada, SSO multi-serviço e canvas editável onde o repo não tem essa superfície (ver linha do tipo na matriz 17/12). Watchlist sem licença (edge-ai-for-beginners, Qwen-SVG) não é referência aprovada e não foi usada.
+
+Favicon da demo adicionado em 17/12 (console zero, sem 404 de /favicon.ico).
