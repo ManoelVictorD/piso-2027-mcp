@@ -1,5 +1,6 @@
 """Estados da UI (A95): carregando no HTML inicial, removido na
 inicialização; vazio e erro com recuperação presentes na interface."""
+
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]

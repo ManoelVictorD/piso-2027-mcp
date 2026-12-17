@@ -1,4 +1,5 @@
 """Testes antecipatórios (A109): golden + combinatorial + metamórfico."""
+
 import json
 from pathlib import Path
 
