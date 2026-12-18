@@ -50,9 +50,9 @@ def verificar(url: str) -> list[str]:
         kwargs = {"executable_path": executavel} if executavel else {}
         navegador = p.chromium.launch(**kwargs)
         pagina = navegador.new_page()
-        pagina.on("console", lambda m: mensagens.append(f"console.{m.type}: {m.text}"))
-        pagina.on("pageerror", lambda e: mensagens.append(f"pageerror: {e}"))
-        pagina.on("requestfailed", lambda r: mensagens.append(f"requestfailed: {r.url} {r.failure}"))
+        pagina.on("console", lambda m, mensagens=mensagens: mensagens.append(f"console.{m.type}: {m.text}"))
+        pagina.on("pageerror", lambda e, mensagens=mensagens: mensagens.append(f"pageerror: {e}"))
+        pagina.on("requestfailed", lambda r, mensagens=mensagens: mensagens.append(f"requestfailed: {r.url} {r.failure}"))
         pagina.goto(url, wait_until="networkidle")
         pagina.wait_for_timeout(1500)
         # Interação básica: busca, filtro e aba do playground.
