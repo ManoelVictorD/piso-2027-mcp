@@ -86,3 +86,8 @@ body{background:#eef6ee} h1,h2{letter-spacing:-.02em}
 .estado-carregando__skeleton{display:inline-block;width:7rem;height:1rem;border-radius:.35rem;background:currentColor;opacity:.18;animation:estado-carregando-pulso 1.2s ease-in-out infinite}
 @keyframes estado-carregando-pulso{50%{opacity:.38}}
 @media (prefers-reduced-motion:reduce){.estado-carregando__skeleton{animation:none}}
+/* data-elevacao-a11y (ESP-16) */
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:0;padding:.6rem 1rem;background:#111827;color:#fff;z-index:9999}
+.skip-link:focus{left:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
