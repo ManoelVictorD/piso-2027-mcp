@@ -87,3 +87,17 @@ def test_nenhuma_resposta_crava_2027_oficial():
         dados = json.loads(texto.split("\n", 1)[1])
         assert '"oficial": true' not in json.dumps(dados.get("piso") or dados.get("projecao") or {})
         assert "PROJEÇÃO" in dados["aviso"] or "projetado" in texto
+
+
+def test_regressao_race_sistema_arquivos_adversarial_ia():
+    """CodeQL js/file-system-race (19/12/2026): nada de stat por caminho
+    seguido de leitura por caminho no script adversarial."""
+    from pathlib import Path
+
+    script = (Path(__file__).resolve().parent.parent / "scripts" / "adversarial-ia-check.mjs").read_text(encoding="utf-8")
+    import re
+
+    assert not re.search(r"\bstatSync\b", script)
+    assert "withFileTypes:true" in script
+    assert "O_NOFOLLOW" in script
+    assert "readFileSync(fd" in script

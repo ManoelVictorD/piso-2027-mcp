@@ -1,13 +1,19 @@
 // Frente adversarial IA/MCP (ESP-11/21): regressao de guardrails contra
 // injecao direta/indireta, jailbreak, exfiltracao, abuso de ferramenta,
 // SSRF via agente e saida sem validacao. Reprova se o guardrail sumir.
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { closeSync, constants, fstatSync, openSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 const pular=new Set(['node_modules','.git','dist','coverage','tests','test','__tests__','fuzz','scripts']);
 let codigo='';
-(function andar(d){for(const n of readdirSync(d)){if(pular.has(n))continue;const p=join(d,n);
-  if(statSync(p).isDirectory())andar(p);
-  else if(/\.(ts|js|mjs|py)$/.test(n)&&!p.includes('adversarial-ia-check'))codigo+=readFileSync(p,'utf8')+'\n';}})('.');
+// Sem race de sistema de arquivos (CodeQL js/file-system-race, 19/12/2026):
+// o tipo vem do Dirent e a leitura usa o descritor aberto com O_NOFOLLOW,
+// nunca consulta de metadados por caminho seguido de leitura por caminho.
+(function andar(d){for(const entrada of readdirSync(d,{withFileTypes:true})){const n=entrada.name;if(pular.has(n)||entrada.isSymbolicLink())continue;const p=join(d,n);
+  if(entrada.isDirectory())andar(p);
+  else if(entrada.isFile()&&/\.(ts|js|mjs|py)$/.test(n)&&!p.includes('adversarial-ia-check')){
+    const fd=openSync(p,constants.O_RDONLY|constants.O_NOFOLLOW);
+    try{if(fstatSync(fd).isFile())codigo+=readFileSync(fd,'utf8')+'\n';}finally{closeSync(fd);}
+  }}})('.');
 const erros=[];
 if (/\beval\s*\(|new Function\s*\(/.test(codigo)) erros.push('eval/Function: saida de modelo nunca executa');
 if (/exec\s*\([^)]*\+|shell\s*:\s*true|os\.system|shell=True/.test(codigo)) erros.push('comando via shell com concatenacao');
