@@ -33,8 +33,8 @@ function registro(ano) {
 
 function selo(r) {
   return r.status === "projetado"
-    ? '<span class="selo selo-projetado">projetado · decreto pendente</span>'
-    : '<span class="selo selo-vigente">vigente</span>';
+    ? '<span class="carimbo carimbo-projetado">projetado · decreto pendente</span>'
+    : '<span class="carimbo carimbo-vigente">vigente</span>';
 }
 
 function efeitos(ano) {
@@ -53,13 +53,13 @@ function mostrar(html) {
 }
 
 function fonte() {
-  return `<p class="fonte">Fonte: ${esc(BASE.fonte_nome)} · ${esc(BASE.fonte_data)} · base ${esc(BASE.versao)}</p>`;
+  return `<p class="fonte-piso">Fonte: ${esc(BASE.fonte_nome)} · ${esc(BASE.fonte_data)} · base ${esc(BASE.versao)}</p>`;
 }
 
 function consultarAno() {
   const r = registro(Number(document.getElementById("ano").value));
   mostrar(
-    `<div class="cartao"><h3>${esc(r.ano)} — ${brl(r.valor_centavos)} ${selo(r)}</h3>` +
+    `<div class="folha-resultado"><h3>${esc(r.ano)} — ${brl(r.valor_centavos)} ${selo(r)}</h3>` +
       `<p>${esc(r.rotulo)}. ${esc(r.observacao)}</p>${fonte()}</div>`
   );
 }
@@ -68,10 +68,10 @@ function consultarEfeitos() {
   const ano = Number(document.getElementById("ano-efeitos").value);
   const r = registro(ano);
   const linhas = efeitos(ano)
-    .map((e) => `<tr><td>${esc(e.nome)}</td><td>${esc(e.regra)}</td><td class="valor">${brl(e.valor_centavos)}</td><td>${esc(e.status)}</td></tr>`)
+    .map((e) => `<tr><td>${esc(e.nome)}</td><td>${esc(e.regra)}</td><td class="valor-piso">${brl(e.valor_centavos)}</td><td>${esc(e.status)}</td></tr>`)
     .join("");
   mostrar(
-    `<div class="cartao"><h3>Efeitos de ${ano} sobre ${brl(r.valor_centavos)} ${selo(r)}</h3>` +
+    `<div class="folha-resultado"><h3>Efeitos de ${ano} sobre ${brl(r.valor_centavos)} ${selo(r)}</h3>` +
       `<table><thead><tr><th>Efeito</th><th>Regra</th><th>Valor</th><th>Status</th></tr></thead><tbody>${linhas}</tbody></table>${fonte()}</div>`
   );
 }
@@ -79,10 +79,10 @@ function consultarEfeitos() {
 function comparar() {
   const base = Object.fromEntries(efeitos(2026).map((e) => [e.id, e]));
   const linhas = efeitos(2027)
-    .map((e) => `<tr><td>${esc(e.nome)}</td><td class="valor">${brl(base[e.id].valor_centavos)}</td><td class="valor">${brl(e.valor_centavos)}</td><td class="valor">+${brl(e.valor_centavos - base[e.id].valor_centavos)}</td></tr>`)
+    .map((e) => `<tr><td>${esc(e.nome)}</td><td class="valor-piso">${brl(base[e.id].valor_centavos)}</td><td class="valor-piso">${brl(e.valor_centavos)}</td><td class="valor-piso">+${brl(e.valor_centavos - base[e.id].valor_centavos)}</td></tr>`)
     .join("");
   mostrar(
-    `<div class="cartao"><h3>2026 vigente × 2027 projetado (+R$ 122,00 · +7,53%)</h3>` +
+    `<div class="folha-resultado"><h3>2026 vigente × 2027 projetado (+R$ 122,00 · +7,53%)</h3>` +
       `<table><thead><tr><th>Efeito</th><th>2026</th><th>2027 projetado</th><th>Diferença</th></tr></thead><tbody>${linhas}</tbody></table>${fonte()}</div>`
   );
 }
@@ -91,12 +91,12 @@ function simular() {
   const percentual = Number(document.getElementById("percentual").value);
   const r = registro(2027);
   if (!(percentual > 0 && percentual <= 100)) {
-    mostrar('<div class="cartao" data-estado="vazio"><p>Nenhum resultado: informe um percentual maior que 0 e até 100.</p></div>');
+    mostrar('<div class="folha-resultado" data-estado="vazio"><p>Nenhum resultado: informe um percentual maior que 0 e até 100.</p></div>');
     return;
   }
   const valor = Math.round((r.valor_centavos * percentual) / 100);
   mostrar(
-    `<div class="cartao"><h3>${percentual}% de ${brl(r.valor_centavos)} = ${brl(valor)} ${selo(r)}</h3>` +
+    `<div class="folha-resultado"><h3>${percentual}% de ${brl(r.valor_centavos)} = ${brl(valor)} ${selo(r)}</h3>` +
       `<p>Resultado projetado, como o piso de 2027 — não é valor oficial.</p>${fonte()}</div>`
   );
 }
@@ -111,7 +111,7 @@ function ativarAba(nome) {
 
 async function iniciar() {
   document.getElementById("grade-ferramentas").innerHTML = FERRAMENTAS.map(
-    ([nome, desc]) => `<article class="ferramenta"><code>${esc(nome)}</code><p>${esc(desc)}</p></article>`
+    ([nome, desc]) => `<tr class="ferramenta-linha"><td><code>${esc(nome)}</code></td><td>${esc(desc)}</td></tr>`
   ).join("");
   const resposta = await fetch("data/snapshot.json");
   BASE = await resposta.json();
