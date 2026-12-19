@@ -80,4 +80,6 @@ def test_acessibilidade_estatica():
 
 def test_orcamento_performance():
     total = sum((ROOT / p).stat().st_size for p in ("docs/index.html", "docs/app.js", "docs/styles.css"))
-    assert total <= 20450, f"dashboard com {total} bytes acima do orçamento {20450}"  # medido 19/12 pos-elevacao: 19470 +5%
+    assert total <= 20450, (
+        f"dashboard com {total} bytes acima do orçamento {20450}"
+    )  # medido 19/12 pos-elevacao: 19470 +5%
