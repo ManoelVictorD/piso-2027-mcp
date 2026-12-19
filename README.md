@@ -8,6 +8,12 @@ Servidor [MCP](https://modelcontextprotocol.io) que serve o salário mínimo bra
 
 ![Captura de tela da interface do projeto](tests/visual-regression/baseline-desktop.png)
 
+## Como usar
+
+1. Veja a demonstração em https://manoelvictord.github.io/piso-2027-mcp/ para consultar o piso vigente, a projeção de 2027 e a cadeia de efeitos.
+2. Para usar no seu cliente MCP, instale com `pip install -e .` e rode `piso-2027-mcp` (transporte stdio, o padrão).
+3. A configuração típica de cliente MCP e a opção HTTP em localhost estão na seção Uso, mais abaixo.
+
 ## A dor
 
 O piso de 2027 fecha em R$ 1.743 pela conta, mas o valor oficial só existe por decreto no fim de dezembro. Agente de IA que crava R$ 1.743 como oficial — ou responde R$ 1.621 — erra INSS, BPC, seguro-desemprego, abono e DAS do MEI de uma vez: contribuição abaixo do mínimo é mês que não conta, e benefício orientado pelo piso errado é expectativa errada de renda. Este servidor separa **projeção** de **valor decretado** por desenho: o status viaja em cada resposta e é herdado por cada efeito calculado.
