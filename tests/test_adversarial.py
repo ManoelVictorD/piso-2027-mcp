@@ -94,7 +94,9 @@ def test_regressao_race_sistema_arquivos_adversarial_ia():
     seguido de leitura por caminho no script adversarial."""
     from pathlib import Path
 
-    script = (Path(__file__).resolve().parent.parent / "scripts" / "adversarial-ia-check.mjs").read_text(encoding="utf-8")
+    script = (Path(__file__).resolve().parent.parent / "scripts" / "adversarial-ia-check.mjs").read_text(
+        encoding="utf-8"
+    )
     import re
 
     assert not re.search(r"\bstatSync\b", script)

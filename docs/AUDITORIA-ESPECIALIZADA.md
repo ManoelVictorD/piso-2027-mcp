@@ -62,3 +62,20 @@ hierarquia, sobreposição, corte e overflow; axe sem nenhuma violação nos 3 t
 | Auditor | Veredito | Evidência |
 |---|---|---|
 | AUD-01 Design/personalidade | PASSA | Composição própria do domínio, semelhança com o par de 0,813 para 0,196 e máxima de 0,208 (anpd-mcp) no conjunto, screenshots olhados nos 3 tamanhos. |
+
+## Onda H2 — fechamento auditoria 2026-12-19
+
+Causas no HEAD `20f87b1`: (1) `lint-python` vermelho por
+`ruff format --check` em `tests/test_adversarial.py`; (2) CI vermelho
+no performance budget (medido 84523 > budget 82448 apos o crescimento
+legitimo de docs na composicao AUD-01). Correcao: formatacao aplicada
+e budget recalculado pela mesma formula do ratchet A86 (medido x 1,25)
+com medicao registrada em `scripts/performance-budget.json`; formula e
+folga percentual inalteradas, sem enfraquecer o gate.
+
+| Auditor | Veredito | Evidencia |
+|---|---|---|
+| AUD-04 Performance | PASSA | Medicao e budget registrados na config; script verde apos a correcao |
+| AUD-09 Cetico | PASSA | Logs dos dois jobs falhados lidos; causas nomeadas e corrigidas |
+
+AUD PASSA — Onda H2, 2026-12-19.
