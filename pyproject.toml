@@ -70,5 +70,15 @@ show_missing = true
 [tool.mutmut]
 source_paths = ["src/piso_2027_mcp/tools.py"]
 pytest_add_cli_args_test_selection = ["tests/test_tools.py"]
+# tools.py importa os modulos irmaos e le data/snapshot.json: sem copiar,
+# o mutmut morre na coleta dentro de mutants/ (ModuleNotFoundError).
+also_copy = [
+  "data",
+  "src/piso_2027_mcp/__init__.py",
+  "src/piso_2027_mcp/rate_limit.py",
+  "src/piso_2027_mcp/sanitize.py",
+  "src/piso_2027_mcp/snapshot.py",
+  "src/piso_2027_mcp/validation.py",
+]
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["E402"]
