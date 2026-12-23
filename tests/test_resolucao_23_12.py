@@ -75,9 +75,7 @@ def test_performance_carga_estresse_spike_e_soak():
 
     LIMITER.reset()
     with ThreadPoolExecutor(max_workers=10) as executor:
-        resultados = list(
-            executor.map(lambda _: _json(t.piso_comparar(CompararArgs())), range(50))
-        )
+        resultados = list(executor.map(lambda _: _json(t.piso_comparar(CompararArgs())), range(50)))
     assert all(r["alvo"]["status"] == "projetado" for r in resultados)
 
     # Estresse além do limite: o balde recusa sem executar e sem cair.
@@ -193,9 +191,7 @@ def test_aceitacao_exploratorio_e_usabilidade():
     for _ in range(100):
         semente = (semente * 1_103_515_245 + 12_345) % 2_147_483_648
         percentual = round(0.01 + (semente / 2_147_483_648) * 29.99, 2)
-        dados = _json(
-            t.piso_simular_percentual(SimularArgs(ano=2027, percentual=percentual))
-        )
+        dados = _json(t.piso_simular_percentual(SimularArgs(ano=2027, percentual=percentual)))
         assert dados["oficial"] is False
 
     # Usabilidade por tarefa: responder em até 3 chamadas nomeadas.
