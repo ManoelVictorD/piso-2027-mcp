@@ -121,11 +121,42 @@ def validar_snapshot(dados: dict) -> list[str]:
     return problemas
 
 
+def migrar_snapshot(dados: dict) -> dict:
+    """Migra base antiga para o esquema atual (2026-12-23).
+
+    Formato antigo aceito: ano com ``valor`` em reais no lugar de
+    ``valor_centavos`` e sem ``oficial`` e ``decreto_pendente``, que
+    são derivados do status sem nunca promover projetado a oficial.
+    Qualquer outra forma passa intacta para ``validar_snapshot``
+    reprovar com o motivo exato; fonte nunca é inventada.
+    """
+    if not isinstance(dados, dict) or not isinstance(dados.get("anos"), list):
+        return dados
+    migrado = dict(dados)
+    anos = []
+    for registro in dados["anos"]:
+        if not isinstance(registro, dict):
+            anos.append(registro)
+            continue
+        novo = dict(registro)
+        if "valor_centavos" not in novo and isinstance(novo.get("valor"), (int, float)):
+            novo["valor_centavos"] = _centavos(Decimal(str(novo.pop("valor"))) * 100)
+        status = novo.get("status")
+        if "oficial" not in novo and status in STATUS_VALIDOS:
+            novo["oficial"] = status != "projetado"
+        if "decreto_pendente" not in novo and status in STATUS_VALIDOS:
+            novo["decreto_pendente"] = status == "projetado"
+        anos.append(novo)
+    migrado["anos"] = anos
+    return migrado
+
+
 class SnapshotStore:
     """Carrega e valida a base uma única vez; leitura somente."""
 
     def __init__(self, caminho: Path | None = None) -> None:
-        self.dados = json.loads((caminho or _DATA).read_text(encoding="utf-8"))
+        bruto = json.loads((caminho or _DATA).read_text(encoding="utf-8"))
+        self.dados = migrar_snapshot(bruto)
         problemas = validar_snapshot(self.dados)
         if problemas:
             raise ValueError("base inválida: " + "; ".join(problemas))

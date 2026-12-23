@@ -85,3 +85,32 @@ body{background:#eef6ee} h1,h2{letter-spacing:-.02em}
 .skip-link:focus{left:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 /* AUD-01 19/12:folha de pagamento, rubricas em linhas, ferramentas em tabela. */.folha-pagamento{grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);grid-template-areas:"proventos status" "rubricas rubricas"}.proventos{grid-area:proventos}.quadro-citacao{grid-area:status}.rubricas{grid-area:rubricas;display:block;margin:6px 0 0;border-top:2px solid var(--tinta)}.rubricas div{display:flex;justify-content:space-between;align-items:baseline;gap:18px;background:transparent;border:0;border-bottom:1px dotted var(--suave);padding:11px 4px}.rubricas dd{font-family:"Courier New",Courier,monospace;text-align:right}.tabela-ferramentas{display:table;width:100%;table-layout:fixed;border-top:2px solid var(--tinta)}.ferramenta-linha td,.ferramenta-linha code{overflow-wrap:anywhere}.ferramenta-linha td:first-child{width:34%}.oculto-visual{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}@media(max-width:820px){.folha-pagamento{grid-template-columns:1fr;grid-template-areas:"proventos" "status" "rubricas"}.ferramenta-linha td:first-child{width:auto}}
+
+/* Cores forcadas (ESP-16, 2026-12-23): estado, veredito e foco nao
+   dependem so da paleta propria; entram cores do sistema, borda,
+   padrao de linha e peso de fonte nos seletores reais da interface. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  a { color: LinkText; }
+  button { background: ButtonFace; color: ButtonText;
+    border: 1px solid ButtonText; box-shadow: none; }
+  button:disabled { color: GrayText; border-color: GrayText; }
+  input, select, textarea { background: Field; color: FieldText;
+    border: 1px solid ButtonText; }
+  input[type='checkbox'], input[type='radio'], input[type='range'] {
+    accent-color: Highlight; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  .skip-link { background: Canvas; color: LinkText;
+    border: 1px solid CanvasText; }
+  .painel-piso, .resultado-piso, .folha-pagamento, .bloco-piso { background: Canvas; color: CanvasText;
+    border: 1px solid CanvasText; box-shadow: none; }
+  .carimbo-aviso { border: 2px solid Highlight; font-weight: bold; }
+  .carimbo-projetado { border: 2px dashed CanvasText; }
+  .carimbo-vigente { border: 1px solid CanvasText; }
+  .aba-piso { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; }
+  .aba-piso.ativa { background: Highlight; color: HighlightText; border: 2px solid Highlight; font-weight: bold; }
+  .selo-piso, .carimbo { border: 1px solid CanvasText; }
+  .estado-carregando { border: 1px dashed CanvasText; }
+  .acao-piso { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; }
+  ::selection { background: Highlight; color: HighlightText; }
+}
