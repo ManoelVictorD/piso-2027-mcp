@@ -139,7 +139,7 @@ def migrar_snapshot(dados: dict) -> dict:
             anos.append(registro)
             continue
         novo = dict(registro)
-        if "valor_centavos" not in novo and isinstance(novo.get("valor"), (int, float)):
+        if "valor_centavos" not in novo and isinstance(novo.get("valor"), int | float):
             novo["valor_centavos"] = _centavos(Decimal(str(novo.pop("valor"))) * 100)
         status = novo.get("status")
         if "oficial" not in novo and status in STATUS_VALIDOS:
