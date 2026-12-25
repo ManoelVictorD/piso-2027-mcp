@@ -19,7 +19,7 @@
       "status": "projetado",
       "oficial": false,
       "decreto_pendente": true,
-      "rotulo": "Salário mínimo de 2027 projetado pela conta — decreto pendente",
+      "rotulo": "Salário mínimo de 2027 projetado pela conta, decreto pendente",
       "observacao": "R$ 1.743 é a projeção pela conta (INPC de 4,89% + ganho real). O valor oficial de 2027 só existe por decreto no fim de dezembro de 2026; até lá, nunca apresente R$ 1.743 como oficial, decretado ou vigente."
     }
   ],
@@ -59,21 +59,21 @@
     },
     {
       "id": "das-mei-inss-5",
-      "nome": "DAS-MEI — parcela de INSS de 5%",
+      "nome": "DAS-MEI, parcela de INSS de 5%",
       "regra": "5% do salário mínimo (só a parcela previdenciária; impostos fixos do DAS não estão incluídos)",
       "tipo": "percentual",
       "percentual": 5
     },
     {
       "id": "carne-11",
-      "nome": "Carnê / contribuinte individual — 11% sobre o piso",
+      "nome": "Carnê / contribuinte individual, 11% sobre o piso",
       "regra": "11% do salário mínimo",
       "tipo": "percentual",
       "percentual": 11
     },
     {
       "id": "carne-20",
-      "nome": "Carnê / contribuinte individual — 20% sobre o piso",
+      "nome": "Carnê / contribuinte individual, 20% sobre o piso",
       "regra": "20% do salário mínimo",
       "tipo": "percentual",
       "percentual": 20

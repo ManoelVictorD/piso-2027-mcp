@@ -59,7 +59,7 @@ function fonte() {
 function consultarAno() {
   const r = registro(Number(document.getElementById("ano").value));
   mostrar(
-    `<div class="folha-resultado"><h3>${esc(r.ano)} — ${brl(r.valor_centavos)} ${selo(r)}</h3>` +
+    `<div class="folha-resultado"><h3>${esc(r.ano)}: ${brl(r.valor_centavos)} ${selo(r)}</h3>` +
       `<p>${esc(r.rotulo)}. ${esc(r.observacao)}</p>${fonte()}</div>`
   );
 }
@@ -97,7 +97,7 @@ function simular() {
   const valor = Math.round((r.valor_centavos * percentual) / 100);
   mostrar(
     `<div class="folha-resultado"><h3>${percentual}% de ${brl(r.valor_centavos)} = ${brl(valor)} ${selo(r)}</h3>` +
-      `<p>Resultado projetado, como o piso de 2027 — não é valor oficial.</p>${fonte()}</div>`
+      `<p>Resultado projetado, como o piso de 2027, não é valor oficial.</p>${fonte()}</div>`
   );
 }
 

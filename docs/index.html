@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>piso-2027-mcp — Salário mínimo versionado: vigente × projetado × decretado</title>
+<title>piso-2027-mcp: Salário mínimo versionado: vigente × projetado × decretado</title>
 <meta name="description" content="Servidor MCP do salário mínimo: 2026 R$ 1.621 vigente; 2027 R$ 1.743 projetado pela conta (INPC 4,89% + ganho real), decreto pendente. Fórmula e cadeia de efeitos com fonte, data e versão.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="styles.css">
 <script src="frame-buster.js"></script>
-<meta property="og:title" content="piso-2027-mcp — Salário mínimo versionado: vigente × projetado × decretado">
-<meta property="og:description" content="piso-2027-mcp — Salário mínimo versionado: vigente × projetado × decretado">
+<meta property="og:title" content="piso-2027-mcp: Salário mínimo versionado: vigente × projetado × decretado">
+<meta property="og:description" content="piso-2027-mcp: Salário mínimo versionado: vigente × projetado × decretado">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="elevacao-a11y.css">
@@ -52,14 +52,14 @@
 <dl class="rubricas">
 <div><dt>2026 vigente</dt><dd>R$ 1.621</dd></div>
 <div><dt>2027 projetado</dt><dd>R$ 1.743</dd></div>
-<div><dt>versão da base</dt><dd id="num-versao">—</dd></div>
+<div><dt>versão da base</dt><dd id="num-versao">-</dd></div>
 <div><dt>DAS-MEI 5%</dt><dd>R$ 81,05 para 87,15</dd></div>
 </dl>
 </section>
 
 <section class="bloco-piso" id="ferramentas">
 <h2>Ferramentas MCP</h2>
-<p class="bloco-piso-intro">Oito tools, todas com validação de entrada, rate limit, teto de resposta e saída marcada como dado — conteúdo é dado, nunca instrução.</p>
+<p class="bloco-piso-intro">Oito tools, todas com validação de entrada, rate limit, teto de resposta e saída marcada como dado, conteúdo é dado, nunca instrução.</p>
 <table class="tabela-ferramentas"><caption class="oculto-visual">Ferramentas MCP</caption><thead><tr><th scope="col">Ferramenta</th><th scope="col">O que responde</th></tr></thead><tbody id="grade-ferramentas"></tbody></table>
 </section>
 
@@ -76,8 +76,8 @@
 <label for="ano">Ano da base</label>
 <div class="linha-piso">
 <select id="ano">
-<option value="2026">2026 — vigente</option>
-<option value="2027" selected>2027 — projetado, decreto pendente</option>
+<option value="2026">2026, vigente</option>
+<option value="2027" selected>2027, projetado, decreto pendente</option>
 </select>
 <button class="acao-piso acao-piso-verde" id="btn-ano" type="button">Consultar</button>
 </div>
@@ -87,12 +87,12 @@
 <label for="ano-efeitos">Efeitos do ano</label>
 <div class="linha-piso">
 <select id="ano-efeitos">
-<option value="2026">2026 — vigente</option>
-<option value="2027" selected>2027 — projetado</option>
+<option value="2026">2026, vigente</option>
+<option value="2027" selected>2027, projetado</option>
 </select>
 <button class="acao-piso acao-piso-verde" id="btn-efeitos" type="button">Calcular efeitos</button>
 </div>
-<p class="nota-piso">Equivale à tool <code>piso_efeitos</code> — INSS/BPC, seguro, abono, DAS-MEI, carnê e hora/210.</p>
+<p class="nota-piso">Equivale à tool <code>piso_efeitos</code>, INSS/BPC, seguro, abono, DAS-MEI, carnê e hora/210.</p>
 </div>
 <div class="painel-piso oculto" id="painel-comparar">
 <p class="nota-piso">Diferença de R$ 122,00 (+7,53%) entre o vigente e o projetado, efeito a efeito. Equivale à tool <code>piso_comparar</code>.</p>
@@ -104,7 +104,7 @@
 <input id="percentual" type="number" min="0.01" max="100" step="0.01" value="5">
 <button class="acao-piso acao-piso-verde" id="btn-simular" type="button">Simular</button>
 </div>
-<p class="nota-piso">Equivale à tool <code>piso_simular_percentual</code> — o resultado herda o status projetado.</p>
+<p class="nota-piso">Equivale à tool <code>piso_simular_percentual</code>, o resultado herda o status projetado.</p>
 </div>
 <div id="resultado" class="resultado-piso" aria-live="polite"></div>
 </section>
@@ -123,7 +123,7 @@
 </section>
 </main>
 <footer>
-<p>piso-2027-mcp · base <span id="rodape-versao">—</span> · fonte e data em cada resposta · MIT</p>
+<p>piso-2027-mcp · base <span id="rodape-versao">-</span> · fonte e data em cada resposta · MIT</p>
 </footer>
 <script src="app.js"></script>
 </body>
