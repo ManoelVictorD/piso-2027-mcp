@@ -69,3 +69,18 @@ Reprovado e corrigido na mesma passada (frente RUNBOOK-A, 2026-12-23 16:30 -03):
 ## ESP-01 Produto: passada de 27/12/2026
 
 Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `d9dfba41147d` (`d9dfba41147db5705f8117f25f1ab28a505e6458`) e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo G da passada de 27/12/2026 às 06:15. Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia: feature toggles com ciclo de vida ou N/A nomeado justificado por superfície, árvore de oportunidade e solução com North Star sem telemetria afirmada, Kano com 10 itens, 2 em cada classe obrigatória, desempenho, atrativa, indiferente e reversa, CD3 com 5 candidatos ordenados com valores estimados próprios deste repo, pré-mortem com 5 causas com mitigação, sinal ou decisão e dono, mapeamento de suposições em desejabilidade, viabilidade e factibilidade com teste mais barato, mapa de impacto de Gojko Adzic com ator, impacto, entregável e suposição testável e teste de porta falsa com hipótese, limiar definido antes, registro do resultado e retirada do artefato. Nenhum número, usuário, métrica ou amostra inventado; hipótese registrada como hipótese. Vereditos existentes das demais disciplinas preservados sem alteração.
+
+## Passada ESP-08 a ESP-14 de 2026-12-30 (13:30, frente A, práticas A196)
+
+Base relida no remoto antes da edição: `9fcb4e4f3dffc18e3fb33f30152db22b8a90c6a9`. ESP-10 PASSA em `docs/SLO.md` com queima em múltiplas janelas da
+demonstração. ESP-12 PASSA em `SECURITY.md`: causa raiz da corrida
+de sistema de arquivos no verificador e varredura de semelhantes.
+ESP-14 PASSA em `tests/test_pares_a196.py`, pares de ano,
+percentual, comparação e data de referência. ESP-08 N/A: servidor
+MCP sem aplicativo desktop para macOS. ESP-09 N/A: sem
+dispositivo. ESP-11 N/A: transporte HTTP só em loopback e somente
+leitura de dado público, sem rota protegida nem que mude estado,
+conferido em `server.py`. ESP-13 N/A: nenhum dado pessoal entra,
+a validação recusa campo fora de ano, data e percentual, então
+não há sigilo pós-término a manter sobre dado inexistente.
+Sem declaração de conformidade integral da frota.
