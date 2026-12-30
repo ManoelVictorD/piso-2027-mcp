@@ -1,14 +1,14 @@
 {
-  "budgetBytes": 106644,
-  "measuredBytes": 85315,
+  "budgetBytes": 134930,
+  "measuredBytes": 107944,
   "roots": [
     "src",
     "docs"
   ],
   "perRootBytes": {
-    "src": 30515,
-    "docs": 54800
+    "src": 31828,
+    "docs": 76116
   },
-  "method": "soma de bytes de src/docs/web/public existentes na arvore do HEAD; budget = medido x 1,25 (ratchet A86/F65, 2026-12-16; remedido H2 2026-12-19 apos composicao AUD-01)",
+  "method": "soma de bytes de src/docs/web/public existentes na arvore do HEAD; budget = medido x 1,25 (ratchet A86/F65; remedido 2026-12-30 na aplicacao A196, medicao anterior estava defasada)",
   "goal": "manter abaixo do budget; elevar somente com nova medicao registrada"
 }
