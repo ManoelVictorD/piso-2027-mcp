@@ -84,3 +84,26 @@ conferido em `server.py`. ESP-13 N/A: nenhum dado pessoal entra,
 a validação recusa campo fora de ano, data e percentual, então
 não há sigilo pós-término a manter sobre dado inexistente.
 Sem declaração de conformidade integral da frota.
+
+## ESP-15 a ESP-21 (2026-12-31)
+
+Numero errado de salario minimo contamina folha, beneficio e
+contrato de quem confia na resposta. Este servidor serve o piso com
+status: vigente, projetado ou decretado, nunca projetado como
+oficial. Matriz desta passada:
+
+| Pratica | Veredito | Evidencia |
+| --- | --- | --- |
+| ESP-15 imagem responsiva | N/A | busca executada: img so em payload da conferencia de acessibilidade e teste; nenhuma imagem de conteudo na pagina |
+| ESP-16 titulo por vista | PASSA | titulo proprio por aba da demonstracao: ano, efeitos, comparar e simular, aplicado nesta passada |
+| ESP-17 excecao nao ignorada | PASSA | arquivo ilegivel do check-links justificado no lugar; nenhuma outra captura vazia na varredura |
+| ESP-18 ambiente documentado | PASSA | .env.example novo com variaveis de ferramenta; protecao de .env acrescentada ao .gitignore |
+| ESP-19 revisao de dependencia | PASSA | dependency review so em pull_request, fail-on-severity high, action fixada por SHA |
+| ESP-20 alerta acionavel | PASSA | criterio de chamado proprio em docs/SLO.md para a demonstracao e os dados |
+| ESP-21 esquema de dados de modelo | N/A | sem treino, inferencia ou biblioteca de modelo; projecao e formula declarada sobre indices com fonte |
+
+Aba do navegador dizendo em qual vista a pessoa esta evita ler a
+cadeia de efeitos achando que e o piso do ano: o titulo passou a
+acompanhar a aba ativa da demonstracao. A projecao de 2027 sai da
+formula publicada com INPC e ganho real, conferivel numero a
+numero, sem modelo estatistico escondendo a conta.

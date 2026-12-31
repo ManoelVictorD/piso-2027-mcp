@@ -31,3 +31,13 @@ perdido), tempo até detectar e tempo até rearmar depois da
 recuperação; limiar sem essas quatro medidas revisadas na rotação
 de especialistas é considerado não calibrado. Fonte do método:
 Google SRE Workbook, capítulo 5, Alerting on SLOs.
+
+## Quando chamar uma pessoa (ESP-20, 2026-12-31)
+
+Pessoa chamada apenas com a demonstracao fora do ar ou valor
+projetado exibido como oficial, ou cadeia de efeitos divergindo da
+formula declarada, com acao imediata disponivel (corrigir o dado,
+republicar, reverter) e gente consultando o piso naquele periodo.
+Sonda isolada abre tarefa: chamado por ruido enfraquece a resposta
+ao alerta de numero errado, que e o dano que este servidor existe
+para impedir.

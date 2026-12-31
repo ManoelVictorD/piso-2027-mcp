@@ -101,7 +101,15 @@ function simular() {
   );
 }
 
+const TITULOS_ABA = {
+  ano: "Piso por ano: piso-2027-mcp",
+  efeitos: "Cadeia de efeitos: piso-2027-mcp",
+  comparar: "Comparar 2026 e 2027: piso-2027-mcp",
+  simular: "Simular percentual: piso-2027-mcp",
+};
+
 function ativarAba(nome) {
+  document.title = TITULOS_ABA[nome] || document.title;
   for (const aba of ["ano", "efeitos", "comparar", "simular"]) {
     document.getElementById(`aba-${aba}`).classList.toggle("ativa", aba === nome);
     document.getElementById(`aba-${aba}`).setAttribute("aria-selected", String(aba === nome));

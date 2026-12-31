@@ -25,3 +25,8 @@ Thumbs.db
 tools-axe/node_modules/
 mutants/
 .coverage
+
+# Ambiente local nunca versionado; exemplo fica
+.env
+.env.*
+!.env.example
